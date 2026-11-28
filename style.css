@@ -553,20 +553,23 @@ img {
    ============================================ */
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 280px 1fr;
     gap: 4rem;
     align-items: center;
 }
 
 .about-image-container {
     position: relative;
+    max-width: 280px;
+    width: 100%;
 }
 
 .about-image-wrapper {
     position: relative;
-    border-radius: 24px;
+    border-radius: 20px;
     overflow: hidden;
     aspect-ratio: 4/5;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .about-image-wrapper::before {
@@ -594,9 +597,9 @@ img {
     width: 100%;
     height: 100%;
     border: 2px solid var(--gradient-1);
-    border-radius: 24px;
-    top: 20px;
-    left: 20px;
+    border-radius: 20px;
+    top: 14px;
+    left: 14px;
     z-index: -1;
     opacity: 0.3;
 }
@@ -704,6 +707,14 @@ img {
     color: #34d399;
 }
 
+.copy-badge svg {
+    width: 12px;
+    height: 12px;
+    stroke: currentColor;
+    flex-shrink: 0;
+    display: inline-block;
+}
+
 .toast-feedback {
     position: fixed;
     bottom: 2rem;
@@ -774,15 +785,29 @@ img {
 }
 
 .skill-icon {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
-    border-radius: 14px;
+    width: 48px;
+    height: 48px;
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.3);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.5rem;
+    color: var(--gradient-1);
     margin-bottom: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.skill-icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+}
+
+.skill-card:hover .skill-icon {
+    background: rgba(249, 115, 22, 0.22);
+    border-color: var(--gradient-1);
+    transform: scale(1.05);
 }
 
 .skill-card h3 {
@@ -1033,7 +1058,19 @@ img {
 }
 
 .contact-link-icon {
-    font-size: 1.25rem;
+    width: 20px;
+    height: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gradient-1);
+    flex-shrink: 0;
+}
+
+.contact-link-icon svg {
+    width: 100%;
+    height: 100%;
+    display: block;
 }
 
 /* ============================================
@@ -1114,6 +1151,83 @@ img {
     opacity: 0;
     transform: translateY(30px);
     animation: fadeInUp 0.8s var(--ease-out-expo) 0.4s forwards;
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    text-align: left;
+}
+
+.contact-method {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+}
+
+.contact-method:hover {
+    border-color: var(--gradient-1);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(249, 115, 22, 0.1);
+}
+
+.contact-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(249, 115, 22, 0.12);
+    border: 1px solid rgba(249, 115, 22, 0.25);
+    color: var(--gradient-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.contact-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.contact-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.contact-value {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.contact-action {
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+.contact-action p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
 }
 
 .contact-card-title {
@@ -1319,7 +1433,7 @@ img {
     }
 
     .about-image-container {
-        max-width: 400px;
+        max-width: 260px;
         margin: 0 auto;
     }
 }
