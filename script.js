@@ -1,61 +1,71 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const nameElement = document.getElementById('name');
-  let originalText = nameElement.innerText;
-  let particles = [];
+    // 1. Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    if (navbar) {
+        const handleScroll = () => {
+            if (window.scrollY > 40) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        };
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+    }
 
-  nameElement.addEventListener('mouseover', () => {
-      // Text in einzelne Buchstaben aufteilen
-      particles = originalText.split('').map((char, i) => {
-          return {
-              char: char,
-              x: 0,
-              y: 0,
-              originalX: i * 20, // Abstand zwischen Buchstaben
-              originalY: 0,
-              vx: (Math.random() - 0.5) * 10,
-              vy: (Math.random() - 0.5) * 10
-          };
-      });
+    // 2. Mobile Menu Toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
 
-      // Animation starten
-      animate();
-  });
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
 
-  nameElement.addEventListener('mouseout', () => {
-      // Text zurücksetzen
-      nameElement.innerText = originalText;
-  });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+    }
 
-  function animate() {
-      nameElement.innerHTML = '';
-      let finished = true;
+    // 3. Scroll Reveal Animation using IntersectionObserver
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && revealElements.length > 0) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -40px 0px'
+        });
 
-      particles.forEach(particle => {
-          // Bewegung der Partikel
-          particle.x += particle.vx;
-          particle.y += particle.vy;
+        revealElements.forEach(el => observer.observe(el));
+    } else {
+        // Fallback for older browsers
+        revealElements.forEach(el => el.classList.add('active'));
+    }
 
-          // Zurück zur Originalposition
-          particle.vx *= 0.95;
-          particle.vy *= 0.95;
-          particle.x += (particle.originalX - particle.x) * 0.1;
-          particle.y += (particle.originalY - particle.y) * 0.1;
-
-          // Span-Element für jeden Buchstaben erstellen
-          const span = document.createElement('span');
-          span.innerText = particle.char;
-          span.style.transform = `translate(${particle.x}px, ${particle.y}px)`;
-          span.style.display = 'inline-block';
-          nameElement.appendChild(span);
-
-          // Prüfen ob Animation noch läuft
-          if (Math.abs(particle.vx) > 0.1 || Math.abs(particle.vy) > 0.1) {
-              finished = false;
-          }
-      });
-
-      if (!finished) {
-          requestAnimationFrame(animate);
-      }
-  }
+    // 4. Smooth Anchor Scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            const targetId = this.getAttribute('href');
+            if (targetId && targetId !== '#') {
+                const target = document.querySelector(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+    });
 });

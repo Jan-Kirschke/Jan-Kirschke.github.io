@@ -698,38 +698,172 @@ img {
 }
 
 /* ============================================
-   9. PROJECTS SECTION (Under Construction)
+/* ============================================
+   9. PROJECTS SECTION
    ============================================ */
-.projects-coming-soon {
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.project-card {
+    position: relative;
+    background: rgba(18, 20, 29, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2.25rem;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.4s var(--ease-out-expo);
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gradient-1), var(--gradient-2), var(--gradient-3));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-hover);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(99, 102, 241, 0.15);
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-card.featured-card {
+    border-color: rgba(99, 102, 241, 0.35);
+    background: linear-gradient(180deg, rgba(28, 31, 48, 0.85) 0%, rgba(15, 17, 26, 0.85) 100%);
+}
+
+.project-header-meta {
+    display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 4rem 2rem;
+    margin-bottom: 1.25rem;
 }
 
-.coming-soon-icon {
-    font-size: 4rem;
-    margin-bottom: 2rem;
-    animation: bounce 2s ease-in-out infinite;
+.project-category {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gradient-1);
 }
 
-@keyframes bounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
+.project-badge {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50px;
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.3);
 }
 
-.coming-soon-title {
-    font-size: 2rem;
+.project-title {
+    font-size: 1.6rem;
     font-weight: 700;
-    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.85rem;
+    color: var(--text-primary);
 }
 
-.coming-soon-text {
-    font-size: 1.1rem;
+.project-one-liner {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    margin-bottom: 0.85rem;
+    line-height: 1.5;
+}
+
+.project-description {
+    font-size: 0.92rem;
     color: var(--text-secondary);
-    max-width: 500px;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
+}
+
+.project-highlights {
+    list-style: none;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.project-highlights li {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.project-highlights li::before {
+    content: '→';
+    color: var(--gradient-2);
+    font-weight: bold;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+}
+
+.project-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 6px;
+    color: #cbd5e1;
+}
+
+.project-actions {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.btn-sm {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.project-link-subtle {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: color 0.2s ease;
+}
+
+.project-link-subtle:hover {
+    color: var(--text-primary);
 }
 
 /* ============================================
@@ -1006,69 +1140,46 @@ img {
     filter: invert(100%);
 }
 
-/* Projects Page Coming Soon */
-.construction-section {
-    display: flex;
-    flex-direction: column;
+/* Projects Page Container */
+.projects-page-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-bottom: 5rem;
+}
+
+/* Status Pill in Navbar or Hero */
+.status-pill {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    min-height: 60vh;
-    text-align: center;
-    padding: 4rem;
+    gap: 0.5rem;
+    padding: 0.4rem 0.9rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 50px;
+    font-size: 0.8rem;
+    color: #e2e8f0;
+    font-weight: 500;
 }
 
-.construction-icon {
-    font-size: 5rem;
-    margin-bottom: 2rem;
-    animation: float-icon 3s ease-in-out infinite;
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 2s infinite;
 }
 
-@keyframes float-icon {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-20px) rotate(5deg); }
-}
-
-.construction-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.construction-text {
-    font-size: 1.2rem;
-    color: var(--text-secondary);
-    max-width: 500px;
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
 }
 
 /* ============================================
-   13. CURSOR EFFECTS (Optional enhancement)
+   13. CURSOR EFFECTS
    ============================================ */
 .cursor {
-    display: none;
-}
-
-@media (pointer: fine) {
-    .cursor {
-        display: block;
-        position: fixed;
-        width: 20px;
-        height: 20px;
-        border: 2px solid var(--gradient-1);
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        transition: transform 0.15s ease, opacity 0.15s ease;
-        mix-blend-mode: difference;
-    }
-
-    .cursor.hover {
-        transform: scale(2);
-        background: rgba(99, 102, 241, 0.1);
-    }
+    display: none !important;
 }
 
 /* ============================================

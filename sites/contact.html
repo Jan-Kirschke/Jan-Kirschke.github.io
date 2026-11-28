@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Jan Kirschke</title>
+    <title>Contact — Jan Kirschke</title>
+    <meta name="description" content="Get in touch with Jan Kirschke for collaborations in neuro-symbolic AI, data analytics, and developer tools.">
+    <link rel="icon" type="image/png" href="../images/jan_avatar.png">
     <link rel="stylesheet" href="../style.css">
 </head>
 <body>
@@ -15,30 +17,33 @@
     </div>
     <div class="noise-overlay"></div>
 
-    <!-- Custom cursor -->
-    <div class="cursor"></div>
-
     <!-- Navigation -->
     <nav class="navbar scrolled">
         <a href="../index.html" class="nav-logo">
             <div class="nav-logo-icon">
-                <img src="/images/jan-kirschke-ascii.png" alt="Jan Kirschke">
+                <img src="../images/jan_avatar.png" alt="Jan Kirschke Avatar">
             </div>
             <span>Jan Kirschke</span>
         </a>
 
         <ul class="nav-links">
             <li><a href="../index.html" class="nav-link">Home</a></li>
-             <!--<li><a href="sites/code_n_caffee.html" class="nav-link">Code & Coffee</a></li> -->
             <li><a href="projects.html" class="nav-link">Projects</a></li>
+            <li><a href="../index.html#skills" class="nav-link">Expertise</a></li>
+            <li><a href="../index.html#about" class="nav-link">About</a></li>
             <li><a href="contact.html" class="nav-link active">Contact</a></li>
         </ul>
+
+        <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Available for collaborations</span>
+        </div>
 
         <a href="contact.html" class="nav-cta">
             <span>Let's Talk</span>
         </a>
 
-        <div class="menu-toggle">
+        <div class="menu-toggle" aria-label="Toggle Navigation">
             <span></span>
             <span></span>
             <span></span>
@@ -50,29 +55,48 @@
         <div class="page-hero-content">
             <h1 class="page-title">Get in <span class="text-gradient">Touch</span></h1>
             <p class="page-description">
-                Have a project in mind or just want to chat? I'd love to hear from you.
-                Let's connect and explore how we can work together.
+                Have a project in mind, want to discuss neuro-symbolic AI architectures,
+                or explore collaboration opportunities? Let's connect.
             </p>
         </div>
     </section>
 
     <!-- Contact Card -->
     <section class="section" style="padding-top: 0;">
-        <div class="contact-card">
-            <h2 class="contact-card-title">Send me a message</h2>
-            <p class="contact-card-text">
-                I'm always open to discussing new projects, creative ideas,
-                or opportunities in data science and software development.
-            </p>
+        <div class="contact-card reveal">
+            <div class="contact-methods">
+                <a href="mailto:mail@jankirschke.de" class="contact-method">
+                    <div class="contact-icon">&#9993;</div>
+                    <div class="contact-info">
+                        <span class="contact-label">Email</span>
+                        <span class="contact-value">mail@jankirschke.de</span>
+                    </div>
+                </a>
 
-            <a href="mailto:mail@jankirschke.de" class="contact-btn">
-                &#9993; Send Email
-            </a>
+                <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank" rel="noopener noreferrer" class="contact-method">
+                    <div class="contact-icon">&#128101;</div>
+                    <div class="contact-info">
+                        <span class="contact-label">LinkedIn</span>
+                        <span class="contact-value">in/jan-kirschke</span>
+                    </div>
+                </a>
 
-            <p class="contact-alternative">
-                Or connect with me on
-                <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank">LinkedIn</a>
-            </p>
+                <a href="https://github.com/Jan-Kirschke" target="_blank" rel="noopener noreferrer" class="contact-method">
+                    <div class="contact-icon">&#128736;</div>
+                    <div class="contact-info">
+                        <span class="contact-label">GitHub</span>
+                        <span class="contact-value">@Jan-Kirschke</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="contact-action">
+                <p>Located in Cologne, Germany. Available for remote and hybrid projects.</p>
+                <a href="mailto:mail@jankirschke.de" class="btn btn-primary" style="margin-top: 1.5rem;">
+                    Send an Email
+                    <span class="btn-icon">&#8594;</span>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -81,43 +105,12 @@
         <p class="footer-text">&copy; 2026 Jan Kirschke. All rights reserved.</p>
         <div class="footer-links">
             <a href="impressum.html" class="footer-link">Impressum</a>
-            <a href="https://github.com/Jan-Kirschke" target="_blank" class="footer-link">GitHub</a>
-            <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank" class="footer-link">LinkedIn</a>
-            <a href="https://www.kaggle.com/jankirschke42" target="_blank" class="footer-link">Kaggle</a>
+            <a href="https://github.com/Jan-Kirschke" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+            <a href="https://www.kaggle.com/jankirschke42" target="_blank" rel="noopener noreferrer" class="footer-link">Kaggle</a>
         </div>
     </footer>
 
-    <script>
-        // Mobile menu toggle
-        const menuToggle = document.querySelector('.menu-toggle');
-        const navLinks = document.querySelector('.nav-links');
-
-        menuToggle.addEventListener('click', () => {
-            menuToggle.classList.toggle('open');
-            navLinks.classList.toggle('open');
-        });
-
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                menuToggle.classList.remove('open');
-                navLinks.classList.remove('open');
-            });
-        });
-
-        // Custom cursor
-        const cursor = document.querySelector('.cursor');
-        if (cursor) {
-            document.addEventListener('mousemove', (e) => {
-                cursor.style.left = e.clientX - 10 + 'px';
-                cursor.style.top = e.clientY - 10 + 'px';
-            });
-
-            const interactiveElements = document.querySelectorAll('a, button, .btn, .contact-btn');
-            interactiveElements.forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
-            });
-        }
-    </script>
+    <script src="../script.js"></script>
 </body>
 </html>
