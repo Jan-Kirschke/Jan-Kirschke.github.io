@@ -5,7 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jan Kirschke — Data Science & AI Engineer</title>
     <meta name="description" content="Portfolio of Jan Kirschke: Data Science student at TH Köln & Analytics at REWE. Building neuro-symbolic AI engines, local-first knowledge systems, and developer tools.">
+    <link rel="canonical" href="https://jankirschke.de/">
     <link rel="icon" type="image/png" href="images/jan_avatar.png">
+
+    <!-- Open Graph & Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Jan Kirschke">
+    <meta property="og:title" content="Jan Kirschke — Data Science & AI Engineer">
+    <meta property="og:description" content="Portfolio of Jan Kirschke: Data Science student at TH Köln & Analytics at REWE. Building neuro-symbolic AI engines, local-first knowledge systems, and developer tools.">
+    <meta property="og:url" content="https://jankirschke.de/">
+    <meta property="og:image" content="https://jankirschke.de/images/jan_portrait_crop.jpg">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Jan Kirschke — Data Science & AI Engineer">
+    <meta name="twitter:description" content="Building neuro-symbolic AI engines, local-first knowledge systems, and developer tools.">
+    <meta name="twitter:image" content="https://jankirschke.de/images/jan_portrait_crop.jpg">
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -177,6 +193,7 @@
                             <span class="terminal-dot dot-yellow"></span>
                             <span class="terminal-dot dot-green"></span>
                             <span class="terminal-title">bash — gitty messenger</span>
+                            <span class="copy-badge" data-copy="pip install gitty-messenger" style="margin-left: auto;">📋 copy</span>
                         </div>
                         <div class="terminal-body">
                             <div><span class="term-prompt">$</span> <span class="term-cmd">pip install gitty-messenger</span></div>
@@ -391,6 +408,49 @@
                 </p>
             </div>
         </div>
+
+        <!-- Experience & Journey Timeline -->
+        <div class="timeline-section reveal">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <span class="section-label">Timeline</span>
+                <h3 class="section-title" style="font-size: 2rem;">Experience & Education</h3>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2024 — Present</div>
+                    <h4 class="timeline-title">Analytics & Data Science</h4>
+                    <div class="timeline-subtitle">REWE Group · Cologne, Germany</div>
+                    <p class="timeline-desc">
+                        Corporate analytics, automated reporting, ETL pipeline optimization, and exploratory data analysis
+                        supporting core business decisions and inventory operations.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">2023 — Present</div>
+                    <h4 class="timeline-title">B.Sc. Data Science</h4>
+                    <div class="timeline-subtitle">TH Köln (University of Applied Sciences)</div>
+                    <p class="timeline-desc">
+                        Specializing in machine learning architectures, mathematical statistics, defeasible logic, and knowledge graph engineering.
+                        Serving as academic tutor for data modeling and programming.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date">Background</div>
+                    <h4 class="timeline-title">Music Technology & Audio Signal Processing</h4>
+                    <div class="timeline-subtitle">Frequency Analysis & Acoustic Systems</div>
+                    <p class="timeline-desc">
+                        Hands-on foundations in Fourier analysis, frequency spectrum decomposition, and digital filter design —
+                        bridging mathematical signal processing with modern machine learning.
+                    </p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- Technical Notes & Architecture Insights Section -->
@@ -461,10 +521,11 @@
                 Feel free to reach out via email or connect on LinkedIn.
             </p>
             <div class="contact-links">
-                <a href="mailto:mail@jankirschke.de" class="contact-link">
+                <div class="contact-link" style="gap: 0.75rem;">
                     <span class="contact-link-icon">&#9993;</span>
-                    mail@jankirschke.de
-                </a>
+                    <a href="mailto:mail@jankirschke.de" style="color: inherit;">mail@jankirschke.de</a>
+                    <span class="copy-badge" data-copy="mail@jankirschke.de" title="Click to copy email">📋 copy</span>
+                </div>
                 <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank" rel="noopener noreferrer" class="contact-link">
                     <span class="contact-link-icon">&#128101;</span>
                     LinkedIn
@@ -482,6 +543,7 @@
         <p class="footer-text">&copy; 2026 Jan Kirschke. All rights reserved.</p>
         <div class="footer-links">
             <a href="sites/impressum.html" class="footer-link">Impressum</a>
+            <a href="sites/datenschutz.html" class="footer-link">Datenschutz</a>
             <a href="https://github.com/Jan-Kirschke" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
             <a href="https://www.linkedin.com/in/jan-kirschke" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
             <a href="https://www.kaggle.com/jankirschke42" target="_blank" rel="noopener noreferrer" class="footer-link">Kaggle</a>

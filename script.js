@@ -48,7 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         revealElements.forEach(el => observer.observe(el));
     } else {
-        // Fallback for older browsers
         revealElements.forEach(el => el.classList.add('active'));
     }
 
@@ -65,6 +64,35 @@ document.addEventListener('DOMContentLoaded', () => {
                         block: 'start'
                     });
                 }
+            }
+        });
+    });
+
+    // 5. Toast Feedback Container
+    let toast = document.querySelector('.toast-feedback');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.className = 'toast-feedback';
+        document.body.appendChild(toast);
+    }
+
+    const showToast = (message) => {
+        toast.textContent = message;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
+    };
+
+    // 6. Copy to Clipboard for [data-copy]
+    document.querySelectorAll('[data-copy]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.preventDefault();
+            const textToCopy = el.getAttribute('data-copy');
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    el.classList.add('copied');
+                    showToast(`Copied to clipboard: ${textToCopy}`);
+                    setTimeout(() => el.classList.remove('copied'), 2000);
+                });
             }
         });
     });
