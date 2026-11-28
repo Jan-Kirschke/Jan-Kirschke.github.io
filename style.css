@@ -1,29 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('fonts/fonts.css');
 
 /* ============================================
-   1. CSS VARIABLES & DESIGN SYSTEM
+   1. CSS VARIABLES & DESIGN SYSTEM (Engineering Theme)
    ============================================ */
 :root {
-    /* Colors */
-    --bg-dark: #0a0a0b;
-    --bg-darker: #050506;
-    --surface: rgba(255, 255, 255, 0.03);
-    --surface-hover: rgba(255, 255, 255, 0.06);
-    --border: rgba(255, 255, 255, 0.08);
-    --border-hover: rgba(255, 255, 255, 0.15);
+    /* Colors - Deep Slate & Graphite */
+    --bg-dark: #08090d;
+    --bg-darker: #040507;
+    --surface: rgba(255, 255, 255, 0.035);
+    --surface-hover: rgba(255, 255, 255, 0.07);
+    --border: rgba(255, 255, 255, 0.09);
+    --border-hover: rgba(249, 115, 22, 0.35);
 
-    /* Gradient Colors */
-    --gradient-1: #6366f1;
-    --gradient-2: #8b5cf6;
-    --gradient-3: #d946ef;
-    --gradient-4: #ec4899;
-    --gradient-5: #06b6d4;
+    /* Gradient Colors - Distinctive Cyber Amber / Warm Rust & Ice Blue */
+    --gradient-1: #f97316; /* Warm Orange (matches avatar) */
+    --gradient-2: #ea580c; /* Deep Amber Rust */
+    --gradient-3: #fbbf24; /* Warm Cyber Gold */
+    --gradient-4: #38bdf8; /* Terminal Cyan/Blue */
+    --gradient-5: #10b981; /* Logic Emerald */
 
     /* Text */
-    --text-primary: #fafafa;
-    --text-secondary: rgba(255, 255, 255, 0.6);
-    --text-muted: rgba(255, 255, 255, 0.4);
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
 
     /* Spacing */
     --section-padding: clamp(80px, 10vh, 120px);
@@ -90,9 +89,9 @@ img {
 .gradient-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.5;
-    animation: float 20s ease-in-out infinite;
+    filter: blur(140px);
+    opacity: 0.18;
+    animation: float 25s ease-in-out infinite;
 }
 
 .blob-1 {
@@ -1320,7 +1319,181 @@ img {
 }
 
 /* ============================================
-   15. UTILITY CLASSES
+   15. TERMINAL & ARCHITECTURE VISUALIZATIONS
+   ============================================ */
+.terminal-box {
+    background: #090b10;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    overflow: hidden;
+    margin: 1.25rem 0;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.terminal-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminal-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.terminal-dot.dot-red { background: #ef4444; }
+.terminal-dot.dot-yellow { background: #f59e0b; }
+.terminal-dot.dot-green { background: #10b981; }
+
+.terminal-title {
+    margin-left: 6px;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.terminal-body {
+    padding: 12px 14px;
+    line-height: 1.6;
+    color: #e2e8f0;
+    overflow-x: auto;
+}
+
+.term-cmd { color: #f8fafc; font-weight: 500; }
+.term-prompt { color: #38bdf8; }
+.term-success { color: #34d399; }
+.term-accent { color: #fb923c; }
+.term-muted { color: #64748b; }
+
+/* Architecture Pipeline Container */
+.pipeline-box {
+    background: #090b10;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+    border-radius: 12px;
+    padding: 1.1rem;
+    margin: 1.25rem 0;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.pipeline-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.pipeline-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.pipeline-node {
+    padding: 0.35rem 0.65rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #f1f5f9;
+}
+
+.pipeline-node.node-accent {
+    background: rgba(249, 115, 22, 0.12);
+    border-color: rgba(249, 115, 22, 0.4);
+    color: #fb923c;
+    font-weight: 600;
+}
+
+.pipeline-node.node-blue {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #7dd3fc;
+}
+
+.pipeline-arrow {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* ============================================
+   16. TECHNICAL NOTES / ESSAYS
+   ============================================ */
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+    margin-top: 2rem;
+}
+
+.note-card {
+    background: rgba(18, 20, 29, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s ease;
+}
+
+.note-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-4px);
+    background: rgba(24, 27, 40, 0.75);
+}
+
+.note-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.note-topic {
+    font-weight: 600;
+    color: var(--gradient-1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.note-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+}
+
+.note-excerpt {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+}
+
+.note-read {
+    font-size: 0.85rem;
+    color: var(--gradient-1);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    transition: gap 0.2s ease;
+}
+
+.note-card:hover .note-read {
+    gap: 0.6rem;
+}
+
+/* ============================================
+   17. UTILITY CLASSES
    ============================================ */
 .text-gradient {
     background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2), var(--gradient-3));

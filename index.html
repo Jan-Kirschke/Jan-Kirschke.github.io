@@ -31,6 +31,7 @@
             <li><a href="#projects" class="nav-link">Projects</a></li>
             <li><a href="#skills" class="nav-link">Expertise</a></li>
             <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#notes" class="nav-link">Notes</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
 
@@ -107,6 +108,27 @@
                     <p class="project-one-liner">
                         Defeasible reasoning engine combining formal logic, knowledge graphs, and liquid neural networks.
                     </p>
+                    
+                    <!-- Visual Architecture Pipeline -->
+                    <div class="pipeline-box">
+                        <div class="pipeline-flow">
+                            <div class="pipeline-row">
+                                <span class="pipeline-node node-blue">Input Prompt</span>
+                                <span class="pipeline-arrow">&rarr;</span>
+                                <span class="pipeline-node">Semantic Parser</span>
+                                <span class="pipeline-arrow">&rarr;</span>
+                                <span class="pipeline-node">Kùzu + LanceDB</span>
+                            </div>
+                            <div class="pipeline-row" style="margin-top: 4px;">
+                                <span class="pipeline-arrow">&rdsh;</span>
+                                <span class="pipeline-node node-accent">Clingo ASP</span>
+                                <span class="pipeline-node node-accent">LNN (LTC)</span>
+                                <span class="pipeline-arrow">&rarr;</span>
+                                <span class="pipeline-node node-blue">FastMCP Agent Tools</span>
+                            </div>
+                        </div>
+                    </div>
+
                     <p class="project-description">
                         Natural language is parsed into formal logic, validated against a curated knowledge graph,
                         and inferred over by a defeasible reasoner (Clingo ASP). A Liquid Time-Constant (LTC) network
@@ -147,6 +169,24 @@
                     <p class="project-one-liner">
                         Zero-dependency, TLS-encrypted terminal messenger with GitHub OAuth identity.
                     </p>
+
+                    <!-- Real Terminal Session Mockup -->
+                    <div class="terminal-box">
+                        <div class="terminal-header">
+                            <span class="terminal-dot dot-red"></span>
+                            <span class="terminal-dot dot-yellow"></span>
+                            <span class="terminal-dot dot-green"></span>
+                            <span class="terminal-title">bash — gitty messenger</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div><span class="term-prompt">$</span> <span class="term-cmd">pip install gitty-messenger</span></div>
+                            <div><span class="term-prompt">$</span> <span class="term-cmd">gitty join --room #research</span></div>
+                            <div class="term-muted">[TLS 1.3] Ephemeral socket handshake complete</div>
+                            <div><span class="term-success">[Auth Verified]</span> Identity: @Jan-Kirschke</div>
+                            <div class="term-accent">&gt; Connected to #research (peer-to-peer encrypted)</div>
+                        </div>
+                    </div>
+
                     <p class="project-description">
                         A lightweight terminal chat client and daemon implemented in pure standard-library Python.
                         Provides end-to-end TLS encryption, mutual peer discovery, ephemeral rooms, and secure
@@ -186,6 +226,23 @@
                     <p class="project-one-liner">
                         Personal second brain with LLM-assisted curation and context-aware agent search.
                     </p>
+
+                    <!-- MCP Agent Query Mockup -->
+                    <div class="terminal-box">
+                        <div class="terminal-header">
+                            <span class="terminal-dot dot-red"></span>
+                            <span class="terminal-dot dot-yellow"></span>
+                            <span class="terminal-dot dot-green"></span>
+                            <span class="terminal-title">zsh — ask-brain MCP</span>
+                        </div>
+                        <div class="terminal-body">
+                            <div><span class="term-prompt">&gt;</span> <span class="term-cmd">/skill:ask-brain "Decisions in Logos?"</span></div>
+                            <div class="term-muted">[OKF v0.2] Loaded concept graph from brain/sources/</div>
+                            <div><span class="term-success">[Decision Belegt]</span> DEC-004: Defeasible ASP reasoner</div>
+                            <div class="term-accent">&rarr; 100% deterministic local-first context served</div>
+                        </div>
+                    </div>
+
                     <p class="project-description">
                         An autonomous, local-first personal knowledge base adhering to the Open Knowledge Format (OKF v0.2).
                         Includes deterministic ingestion pipelines for notes, meeting logs, and cookbook OCR parsing,
@@ -333,6 +390,65 @@
                     I build tools that prioritize transparency, privacy, and architectural cleanliness.
                 </p>
             </div>
+        </div>
+    </section>
+
+    <!-- Technical Notes & Architecture Insights Section -->
+    <section class="section" id="notes">
+        <div class="section-header reveal">
+            <span class="section-label">Engineering Notes</span>
+            <h2 class="section-title">Architectural Thoughts & Systems Design</h2>
+        </div>
+
+        <div class="notes-grid">
+            <article class="note-card reveal reveal-delay-1">
+                <div>
+                    <div class="note-meta">
+                        <span class="note-topic">Neuro-Symbolic AI</span>
+                        <span>·</span>
+                        <span>Research Note</span>
+                    </div>
+                    <h3 class="note-title">Defeasible Logic vs. Stochastic Drift in Autonomous Agents</h3>
+                    <p class="note-excerpt">
+                        Why pure large language models struggle with non-monotonic reasoning, and how coupling Answer Set Programming (ASP) with Liquid Time-Constant networks eliminates hallucinated premises.
+                    </p>
+                </div>
+                <a href="https://github.com/Jan-Kirschke/logos/blob/main/DOCS.md" target="_blank" rel="noopener noreferrer" class="note-read">
+                    Read in Logos Architecture Docs &rarr;
+                </a>
+            </article>
+
+            <article class="note-card reveal reveal-delay-2">
+                <div>
+                    <div class="note-meta">
+                        <span class="note-topic">Systems & Security</span>
+                        <span class="note-topic" style="color: #38bdf8;">· Networking</span>
+                    </div>
+                    <h3 class="note-title">Building Zero-Dependency TLS Communication in Pure Python</h3>
+                    <p class="note-excerpt">
+                        Constructing secure, peer-to-peer ephemeral chat rooms using only Python's standard library, establishing mutual trust boundaries through cryptographic GitHub OAuth token verification.
+                    </p>
+                </div>
+                <a href="https://github.com/Jan-Kirschke/Gitty#readme" target="_blank" rel="noopener noreferrer" class="note-read">
+                    Read Gitty Protocol Specification &rarr;
+                </a>
+            </article>
+
+            <article class="note-card reveal reveal-delay-3">
+                <div>
+                    <div class="note-meta">
+                        <span class="note-topic">Knowledge Architecture</span>
+                        <span class="note-topic" style="color: #34d399;">· Open Knowledge</span>
+                    </div>
+                    <h3 class="note-title">Deterministic Ingestion under the Open Knowledge Format (OKF v0.2)</h3>
+                    <p class="note-excerpt">
+                        Principles of maintaining an autonomous local-first second brain: byte-level source preservation, idempotent concept generation, and exposing query surfaces to AI agents via MCP.
+                    </p>
+                </div>
+                <a href="https://github.com/Jan-Kirschke/jans-brain#readme" target="_blank" rel="noopener noreferrer" class="note-read">
+                    Read JansBrain Concept & Guide &rarr;
+                </a>
+            </article>
         </div>
     </section>
 
