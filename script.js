@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // 7. Interactive Gitty Web-Relay Dispatcher -> Discord Bridge
     const gittyForm = document.getElementById('gitty-form');
     if (gittyForm) {
-        const GITTY_RELAY_ENDPOINT = window.GITTY_RELAY_ENDPOINT || "https://gitty-relay.jan-kirschke.workers.dev";
+        const GITTY_RELAY_ENDPOINT = window.GITTY_RELAY_ENDPOINT || "https://gitty-relay.mail-98c.workers.dev";
         const senderInput = document.getElementById('gitty-sender');
         const messageInput = document.getElementById('gitty-message');
         const submitBtn = document.getElementById('gitty-submit-btn');
