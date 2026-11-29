@@ -169,10 +169,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     showToast(`Notice: Check DISCORD_WEBHOOK_URL in Cloudflare Worker.`);
                 }
             } catch (err) {
-                appendLog('term-accent', `[Relay Notice] Worker endpoint not connected yet.`);
-                appendLog('term-muted', `[Setup Guide] Cloudflare Worker setup takes 60 seconds (see worker/README.md).`);
+                appendLog('term-accent', `[Relay Notice] Request failed: ${err.message || 'Network / CORS issue'}`);
+                appendLog('term-muted', `[Diagnostic] Ensure your browser allows requests to https://gitty-relay.mail-98c.workers.dev`);
                 appendLog('term-success', `[Fallback Ready] <a href="mailto:mail@jankirschke.de?subject=${encodeURIComponent('Gitty Dispatch from ' + sender)}&body=${encodeURIComponent(message)}" style="color: var(--gradient-1); text-decoration: underline;">Click here to dispatch directly via email &rarr;</a>`);
-                showToast(`Check worker/README.md to deploy the 100% free relay!`);
+                showToast(`Check console or worker settings.`);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = `

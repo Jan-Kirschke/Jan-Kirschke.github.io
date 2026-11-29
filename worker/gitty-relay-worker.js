@@ -18,16 +18,16 @@ export default {
       "http://localhost:8000"
     ];
 
-    const isAllowed = allowedOrigins.includes(origin) || origin.endsWith(".github.io");
+    const isAllowed = !origin || allowedOrigins.includes(origin) || origin.endsWith(".github.io") || origin.includes("localhost");
 
     const corsHeaders = {
-      "Access-Control-Allow-Origin": isAllowed ? origin : "https://jankirschke.de",
+      "Access-Control-Allow-Origin": origin || "*",
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     };
 
     if (request.method === "OPTIONS") {
-      return new Response(null, { headers: corsHeaders });
+      return new Response(null, { status: 204, headers: corsHeaders });
     }
 
     if (request.method !== "POST") {
