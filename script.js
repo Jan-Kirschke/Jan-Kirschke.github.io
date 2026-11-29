@@ -147,7 +147,7 @@ document.addEventListener('DOMContentLoaded', () => {
             appendLog('term-muted', `[Cipher] Framing payload for @Jan-Kirschke (channel: #contact)...`);
 
             await new Promise(r => setTimeout(r, 400));
-            appendLog('term-accent', `[Discord Bridge] Forwarding dispatch to worker endpoint...`);
+            appendLog('term-accent', `[Gateway] Forwarding dispatch to peer...`);
 
             try {
                 const response = await fetch(GITTY_RELAY_ENDPOINT, {
@@ -158,8 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 if (response.ok) {
                     await new Promise(r => setTimeout(r, 350));
-                    appendLog('term-success', `[ACK 200] Success: Delivered directly to Jan's Discord! 🚀`);
-                    showToast(`Dispatched to Jan's Discord channel!`);
+                    appendLog('term-success', `[ACK 200] Success: Message dispatched to @Jan-Kirschke.`);
+                    showToast(`Message dispatched successfully.`);
                     messageInput.value = '';
                 } else {
                     const errData = await response.json().catch(() => ({}));
