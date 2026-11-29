@@ -72,8 +72,57 @@
         </div>
     </section>
 
-    <!-- Contact Card -->
+    <!-- Contact Card & Gitty Terminal -->
     <section class="section" style="padding-top: 0;">
+        <div style="max-width: 660px; margin: 0 auto 3rem;">
+            <!-- Gitty Web Terminal Dispatcher -->
+            <div class="gitty-terminal-card reveal" style="margin: 0 auto;">
+                <div class="terminal-header">
+                    <span class="terminal-dot dot-red"></span>
+                    <span class="terminal-dot dot-yellow"></span>
+                    <span class="terminal-dot dot-green"></span>
+                    <span class="terminal-title">bash — gitty dispatch [peer: @Jan-Kirschke]</span>
+                    <span class="gitty-relay-badge">
+                        <span class="status-dot"></span>
+                        <span>Discord Relay Ready</span>
+                    </span>
+                </div>
+                <form id="gitty-form" class="gitty-terminal-form">
+                    <div class="terminal-prompt-line">
+                        <span class="term-prompt">$</span>
+                        <span class="term-cmd">gitty send --channel #direct-dispatch --recipient @Jan-Kirschke</span>
+                    </div>
+                    <div class="term-muted" style="margin-bottom: 1rem; font-size: 0.74rem;">
+                        # Secure relay directly to Jan's Discord. No registration required.
+                    </div>
+
+                    <div class="gitty-input-group">
+                        <label for="gitty-sender" class="gitty-label">
+                            <span class="term-prompt">&gt;</span> <span class="term-key">--from:</span>
+                        </label>
+                        <input type="text" id="gitty-sender" class="gitty-input" placeholder="Your name, email or handle (e.g. ada@lovelace.io)" required autocomplete="off">
+                    </div>
+
+                    <div class="gitty-input-group" style="align-items: flex-start;">
+                        <label for="gitty-message" class="gitty-label" style="padding-top: 0.35rem;">
+                            <span class="term-prompt">&gt;</span> <span class="term-key">--message:</span>
+                        </label>
+                        <textarea id="gitty-message" class="gitty-input gitty-textarea" placeholder="Type your message, project idea, or collaboration inquiry..." rows="3" required></textarea>
+                    </div>
+
+                    <div class="gitty-action-bar">
+                        <button type="submit" class="btn btn-primary btn-sm gitty-submit-btn" id="gitty-submit-btn">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            <span>Dispatch via Gitty Relay</span>
+                        </button>
+                        <span class="gitty-hint">Tip: Press [Ctrl+Enter] to dispatch</span>
+                    </div>
+
+                    <div class="gitty-console-output" id="gitty-console" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+
         <div class="contact-card reveal">
             <div class="contact-methods">
                 <div class="contact-method" style="cursor: default;">

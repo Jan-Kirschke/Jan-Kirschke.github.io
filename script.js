@@ -96,4 +96,90 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
+
+    // 7. Interactive Gitty Web-Relay Dispatcher -> Discord Bridge
+    const gittyForm = document.getElementById('gitty-form');
+    if (gittyForm) {
+        const GITTY_RELAY_ENDPOINT = window.GITTY_RELAY_ENDPOINT || "https://gitty-relay.jan-kirschke.workers.dev";
+        const senderInput = document.getElementById('gitty-sender');
+        const messageInput = document.getElementById('gitty-message');
+        const submitBtn = document.getElementById('gitty-submit-btn');
+        const consoleOutput = document.getElementById('gitty-console');
+
+        const getTimestamp = () => {
+            const now = new Date();
+            return now.toTimeString().split(' ')[0];
+        };
+
+        const appendLog = (typeClass, text) => {
+            if (!consoleOutput) return;
+            consoleOutput.style.display = 'block';
+            const line = document.createElement('div');
+            line.className = 'gitty-log-line';
+            line.innerHTML = `<span class="gitty-log-time">[${getTimestamp()}]</span> <span class="${typeClass}">${text}</span>`;
+            consoleOutput.appendChild(line);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        };
+
+        // Keyboard shortcut: Ctrl+Enter or Cmd+Enter to dispatch
+        messageInput?.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                gittyForm.requestSubmit();
+            }
+        });
+
+        gittyForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const sender = senderInput.value.trim();
+            const message = messageInput.value.trim();
+
+            if (!sender || !message) return;
+
+            consoleOutput.innerHTML = '';
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Dispatching...</span>`;
+
+            appendLog('term-prompt', `[TLS 1.3] Handshake initiated with Gitty relay...`);
+
+            await new Promise(r => setTimeout(r, 450));
+            appendLog('term-muted', `[Cipher] Framing payload for @Jan-Kirschke (channel: #contact)...`);
+
+            await new Promise(r => setTimeout(r, 400));
+            appendLog('term-accent', `[Discord Bridge] Forwarding dispatch to worker endpoint...`);
+
+            try {
+                const response = await fetch(GITTY_RELAY_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ sender, message })
+                });
+
+                if (response.ok) {
+                    await new Promise(r => setTimeout(r, 350));
+                    appendLog('term-success', `[ACK 200] Success: Delivered directly to Jan's Discord! 🚀`);
+                    showToast(`Dispatched to Jan's Discord channel!`);
+                    messageInput.value = '';
+                } else {
+                    const errData = await response.json().catch(() => ({}));
+                    const errMsg = errData.error || `HTTP ${response.status}`;
+                    appendLog('term-accent', `[Relay Notice] Endpoint returned: ${errMsg}`);
+                    appendLog('term-muted', `[Fallback] Offering 1-click mailto: <a href="mailto:mail@jankirschke.de?subject=${encodeURIComponent('Gitty Dispatch from ' + sender)}&body=${encodeURIComponent(message)}" style="color: var(--gradient-1); text-decoration: underline;">Click to send via email</a>`);
+                    showToast(`Notice: Check DISCORD_WEBHOOK_URL in Cloudflare Worker.`);
+                }
+            } catch (err) {
+                appendLog('term-accent', `[Relay Notice] Worker endpoint not connected yet.`);
+                appendLog('term-muted', `[Setup Guide] Cloudflare Worker setup takes 60 seconds (see worker/README.md).`);
+                appendLog('term-success', `[Fallback Ready] <a href="mailto:mail@jankirschke.de?subject=${encodeURIComponent('Gitty Dispatch from ' + sender)}&body=${encodeURIComponent(message)}" style="color: var(--gradient-1); text-decoration: underline;">Click here to dispatch directly via email &rarr;</a>`);
+                showToast(`Check worker/README.md to deploy the 100% free relay!`);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    <span>Dispatch via Gitty Relay</span>
+                `;
+            }
+        });
+    }
 });

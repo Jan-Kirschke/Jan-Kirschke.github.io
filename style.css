@@ -1690,6 +1690,144 @@ img {
 .term-success { color: #34d399; }
 .term-accent { color: #fb923c; }
 .term-muted { color: #64748b; }
+.term-key { color: var(--gitlab-gold); }
+
+/* Interactive Gitty Web Terminal Dispatcher */
+.gitty-terminal-card {
+    background: #090b10;
+    border: 1px solid rgba(252, 109, 38, 0.28);
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 30px rgba(252, 109, 38, 0.08);
+    text-align: left;
+    overflow: hidden;
+    margin: 2rem auto 0;
+    max-width: 660px;
+    width: 100%;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.gitty-relay-badge {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.2rem 0.55rem;
+    border-radius: 50px;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    user-select: none;
+}
+
+.gitty-terminal-form {
+    padding: 1.25rem 1.4rem;
+}
+
+.terminal-prompt-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    margin-bottom: 0.4rem;
+}
+
+.gitty-input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0.5rem 0.85rem;
+    margin-bottom: 0.75rem;
+    transition: all 0.25s ease;
+}
+
+.gitty-input-group:focus-within {
+    border-color: rgba(252, 109, 38, 0.55);
+    background: rgba(252, 109, 38, 0.04);
+    box-shadow: 0 0 15px rgba(252, 109, 38, 0.15);
+}
+
+.gitty-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--gitlab-gold);
+    white-space: nowrap;
+}
+
+.gitty-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f8fafc;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    width: 100%;
+}
+
+.gitty-input::placeholder {
+    color: #475569;
+}
+
+.gitty-textarea {
+    resize: vertical;
+    min-height: 55px;
+    line-height: 1.5;
+}
+
+.gitty-action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1rem;
+}
+
+.gitty-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+.gitty-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.gitty-hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+.gitty-console-output {
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    animation: fadeIn 0.3s ease;
+}
+
+.gitty-log-line {
+    display: flex;
+    gap: 0.5rem;
+    word-break: break-word;
+}
+
+.gitty-log-time {
+    color: var(--text-muted);
+}
 
 /* Architecture Pipeline Container */
 .pipeline-box {
