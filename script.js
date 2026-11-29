@@ -159,7 +159,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (response.ok) {
                     await new Promise(r => setTimeout(r, 350));
                     appendLog('term-success', `[ACK 200] Success: Message dispatched to @Jan-Kirschke.`);
-                    showToast(`Message dispatched successfully.`);
+                    appendLog('term-muted', `[Response] Jan will get back to you as soon as possible.`);
+                    showToast(`Dispatched: Jan will reply as soon as possible.`);
                     messageInput.value = '';
                 } else {
                     const errData = await response.json().catch(() => ({}));
